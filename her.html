@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nathan & Sibi · Aug 2022 – Dec 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=EB+Garamond:ital,wght@0,400;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ch1-from: #c8d8f0;
+    --ch1-to:   #d4b8e8;
+    --ch1-mid:  #cac0ee;
+    --ch2-from: #bccce8;
+    --ch2-to:   #e0c0f4;
+    --ch2-mid:  #c8a8e4;
+    --ch3-from: #b0c4e8;
+    --ch3-to:   #c8a0e0;
+    --ch3-mid:  #b898d8;
+    --ink:      #2a1a4a;
+    --ink-soft: #6a4a8a;
+    --ink-mute: #9a7ab8;
+    --white:    #fffcf8;
+    --cream:    #f8f4f0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'EB Garamond', Georgia, serif;
+    color: var(--ink);
+    background: linear-gradient(160deg, var(--ch1-from) 0%, var(--ch1-mid) 50%, var(--ch1-to) 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background 1.2s ease;
+  }
+
+  body.chapter-2 { background: linear-gradient(160deg, var(--ch2-from) 0%, var(--ch2-mid) 50%, var(--ch2-to) 100%); }
+  body.chapter-3 { background: linear-gradient(160deg, var(--ch3-from) 0%, var(--ch3-mid) 50%, var(--ch3-to) 100%); }
+  body.chapter-thoughts { background: linear-gradient(160deg, #e8d0f8 0%, #d0b8f0 50%, #c8a8e8 100%); }
+
+  /* ── PROGRESS BAR ── */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    width: 0%;
+    background: linear-gradient(to right, #a080cc, #7ab0e0);
+    z-index: 200;
+    transition: width 0.1s linear;
+  }
+
+  /* ── SIDE SCROLL SLIDER ── */
+  #side-slider {
+    position: fixed;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 150;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  #side-slider-track {
+    width: 3px;
+    height: 180px;
+    background: rgba(180,150,220,0.2);
+    border-radius: 4px;
+    position: relative;
+    cursor: pointer;
+  }
+
+  #side-slider-thumb {
+    width: 11px;
+    height: 11px;
+    background: linear-gradient(135deg, #a080cc, #7ab0e0);
+    border-radius: 50%;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0%;
+    cursor: grab;
+    box-shadow: 0 2px 8px rgba(120,80,200,0.3);
+    transition: top 0.1s linear;
+  }
+
+  #side-slider-thumb:active { cursor: grabbing; }
+
+  #side-slider-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.52rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    writing-mode: vertical-lr;
+    transform: rotate(180deg);
+    opacity: 0.7;
+  }
+
+  @media (max-width: 640px) { #side-slider { display: none; } }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    padding: 1.1rem 2rem;
+    background: rgba(255,252,248,0.55);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(180,150,220,0.2);
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 300;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  nav a:hover { color: var(--ink); }
+  nav a.active { color: var(--ink); border-bottom: 1px solid var(--ink-mute); padding-bottom: 2px; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-ornament {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    color: rgba(160,120,210,0.18);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    user-select: none;
+  }
+
+  .hero-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+  }
+
+  .hero-names span { font-style: normal; font-weight: 600; }
+
+  .hero-ampersand {
+    font-size: 0.65em;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ink-soft);
+    margin: 0 0.15em;
+  }
+
+  .hero-dates {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 200;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-top: 1.2rem;
+  }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--ink-soft);
+    margin-top: 2rem;
+    max-width: 420px;
+    line-height: 1.7;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--ink-mute), transparent);
+    animation: scrollpulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollpulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50%       { opacity: 1;   transform: scaleY(1.15); }
+  }
+
+  /* ── CHAPTER BREAK ── */
+  .chapter-break {
+    text-align: center;
+    padding: 5rem 2rem 2rem;
+    position: relative;
+  }
+
+  .chapter-number {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 300;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 0.8rem;
+  }
+
+  .chapter-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+
+  .chapter-year {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 200;
+    letter-spacing: 3px;
+    color: var(--ink-soft);
+    margin-top: 0.6rem;
+  }
+
+  .chapter-rule {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--ink-mute), transparent);
+    margin: 1.5rem auto 0;
+  }
+
+  /* ── MEMORY SECTION ── */
+  .memories {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 2rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4.5rem;
+  }
+
+  .memory {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .memory.visible { opacity: 1; transform: translateY(0); }
+  .memory.flip { direction: rtl; }
+  .memory.flip > * { direction: ltr; }
+
+  /* ── POLAROID ── */
+  .polaroid-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 900px;
+  }
+
+  .polaroid {
+    background: var(--white);
+    padding: 14px 14px 44px;
+    box-shadow: 0 4px 18px rgba(100,70,160,0.13), 0 1px 4px rgba(100,70,160,0.08);
+    transform: rotate(-2.5deg);
+    transform-style: preserve-3d;
+    transition: transform 0.08s linear, box-shadow 0.3s ease;
+    cursor: default;
+    max-width: 240px;
+    width: 100%;
+  }
+
+  .memory:nth-child(even) .polaroid { transform: rotate(2deg); }
+
+  .polaroid:hover {
+    box-shadow: 0 12px 40px rgba(100,70,160,0.2), 0 2px 8px rgba(100,70,160,0.1);
+  }
+
+  .polaroid-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: linear-gradient(135deg, #e8daf4 0%, #d4c8f0 50%, #ccd8f0 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .polaroid-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
+
+  .polaroid-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .polaroid-placeholder svg {
+    width: 32px; height: 32px;
+    stroke: rgba(140,100,190,0.4);
+    fill: none;
+    stroke-width: 1.5;
+  }
+
+  .polaroid-placeholder span {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 300;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(130,100,180,0.45);
+  }
+
+  .polaroid-caption {
+    text-align: center;
+    margin-top: 4px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--ink-soft);
+    line-height: 1.4;
+    min-height: 22px;
+  }
+
+  /* ── MEMORY TEXT ── */
+  .memory-meta {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 300;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 0.7rem;
+  }
+
+  .memory-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.65rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+
+  .memory-body {
+    font-family: 'EB Garamond', serif;
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--ink-soft);
+  }
+
+  .memory-ornament {
+    margin-top: 1.2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: rgba(160,120,210,0.35);
+    letter-spacing: 6px;
+  }
+
+  /* ── MY THOUGHTS PAGE ── */
+  .thoughts-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 2rem 5rem;
+  }
+
+  .thought-card {
+    background: rgba(255,252,248,0.55);
+    border: 1px solid rgba(180,150,220,0.25);
+    border-radius: 4px;
+    padding: 2.5rem 3rem;
+    margin-bottom: 2.5rem;
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    position: relative;
+  }
+
+  .thought-card::before {
+    content: '\201C';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem;
+    color: rgba(160,120,210,0.1);
+    position: absolute;
+    top: -10px;
+    left: 16px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .thought-card.visible { opacity: 1; transform: translateY(0); }
+
+  .thought-date {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 0.9rem;
+  }
+
+  .thought-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+
+  .thought-body {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--ink-soft);
+  }
+
+  .thought-sig {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--ink-mute);
+    margin-top: 1.4rem;
+    text-align: right;
+  }
+
+  /* ── FINAL MESSAGE ── */
+  .final-message {
+    text-align: center;
+    padding: 6rem 2rem 3rem;
+    max-width: 700px;
+    margin: 0 auto;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+  }
+
+  .final-message.visible { opacity: 1; transform: translateY(0); }
+
+  .final-message-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.5;
+    letter-spacing: 0.2px;
+  }
+
+  .final-message-sig {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 200;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-top: 2rem;
+  }
+
+  .final-ornament {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    color: rgba(160,120,210,0.25);
+    margin-bottom: 2rem;
+  }
+
+  /* ── CLOSING ── */
+  .closing {
+    text-align: center;
+    padding: 3rem 2rem 8rem;
+    max-width: 540px;
+    margin: 0 auto;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+
+  .closing.visible { opacity: 1; transform: translateY(0); }
+
+  .closing-ornament {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    color: rgba(160,120,210,0.22);
+    margin-bottom: 1.5rem;
+  }
+
+  .closing-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .closing-sub {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 200;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-top: 1.5rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .memory { grid-template-columns: 1fr; gap: 1.8rem; }
+    .memory.flip { direction: ltr; }
+    nav { gap: 1rem; padding: 0.9rem 1rem; }
+    .thought-card { padding: 1.8rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Progress bar -->
+<div id="progress-bar"></div>
+
+<!-- Side scroll slider -->
+<div id="side-slider">
+  <span id="side-slider-label">scroll</span>
+  <div id="side-slider-track">
+    <div id="side-slider-thumb"></div>
+  </div>
+</div>
+
+<nav>
+  <a href="#cover">Home</a>
+  <a href="#chapter-1">2022</a>
+  <a href="#chapter-2">2023</a>
+  <a href="#chapter-3">2024 &ndash; 2025</a>
+  <a href="#thoughts">My Thoughts</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="cover">
+  <div class="hero-ornament">✦</div>
+  <h1 class="hero-names">
+    <span>Nathan</span>
+    <span class="hero-ampersand">&amp;</span>
+    <span>Sibi</span>
+  </h1>
+  <p class="hero-dates">21 August 2022 &nbsp;·&nbsp; December 2025</p>
+  <p class="hero-tagline">Three years. A thousand moments. Every single one, remembered here.</p>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     CHAPTER ONE · 2022
+     ══════════════════════════════════════ -->
+<div id="chapter-1" class="chapter-sentinel" data-chapter="1">
+  <div class="chapter-break">
+    <p class="chapter-number">Chapter One</p>
+    <h2 class="chapter-title">How it began</h2>
+    <p class="chapter-year">August 2022 – December 2022</p>
+    <div class="chapter-rule"></div>
+  </div>
+
+  <div class="memories">
+
+    <div class="memory">
+      <div class="polaroid-wrap">
+        <div class="polaroid" data-base-rotate="-2.5">
+          <div class="polaroid-img">
+            <!-- To add your photo: replace the div.polaroid-placeholder below with <img src="filename.jpg" alt="description"> -->
+            <img src="Screenshot 2026-05-18 at 8.52.13 PM.png" alt="description">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>your photo</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">the very first day</div>
+        </div>
+      </div>
+      <div class="memory-text">
+        <p class="memory-meta">21 August 2022</p>
+        <h3 class="memory-title">The very beginning</h3>
+        <p class="memory-body">Write about how you two first got together — where you were, what you said, what it felt like the moment things became official. This is the opening line of your story, so let it be as vivid and honest as you remember it.</p>
+        <p class="memory-ornament">· · ·</p>
+      </div>
+    </div>
+
+    <div class="memory flip">
+      <div class="polaroid-wrap">
+        <div class="polaroid" data-base-rotate="2">
+          <div class="polaroid-img">
+            <div class="polaroid-placeholder"><img src ="Screenshot 2026-05-18 at 8.56.18 PM.png" alt="description">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>your photo</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">The Leg Hair Obessesion!</div>
+        </div>
+      </div>
+      <div class="memory-text">
+        <p class="memory-meta">September 2022</p>
+        <h3 class="memory-title">A memory fond memory from the old days</h3>
+        <p class="memory-body">Oh, my love, where do I even start? Remember how you used to obsess over pulling my leg hair? Man, you were really out to get my legs huh? :) but yeah, I do miss those days, you would never fail to make me smile, even on my worst mornings. This will remain seared in my brain for all eternity.</p>
+        <p class="memory-ornament">· · ·</p>
+      </div>
+    </div>
+
+    <div class="memory">
+      <div class="polaroid-wrap">
+        <div class="polaroid" data-base-rotate="-1.5">
+          <div class="polaroid-img">
+            <div class="polaroid-placeholder"><img src="Screenshot 2026-05-18 at 9.04.43 PM.png" alt ="description">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>your photo</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">Us ❤️</div> 
+        </div>
+      </div>
+      <div class="memory-text">
+        <p class="memory-meta">December 2022</p>
+        <h3 class="memory-title">Our first end of year together</h3>
+        <p class="memory-body">Closing our first year together felt great. I had never experienced anything like this before, and I most definetly did not want it to end either. I never realised how important you'd become in my life, but at this pivotable moment in our relationship, it became apparent.</p>
+        <p class="memory-ornament">· · ·</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     CHAPTER TWO · 2023
+     ══════════════════════════════════════ -->
+<div id="chapter-2" class="chapter-sentinel" data-chapter="2">
+  <div class="chapter-break">
+    <p class="chapter-number">Chapter Two</p>
+    <h2 class="chapter-title">Finding our rhythm</h2>
+    <p class="chapter-year">January 2023 – December 2023</p>
+    <div class="chapter-rule"></div>
+  </div>
+
+  <div class="memories">
+
+    <div class="memory">
+      <div class="polaroid-wrap">
+        <div class="polaroid" data-base-rotate="-2">
+          <div class="polaroid-img">
+            <div class="polaroid-placeholder"><img src="Screenshot 2026-05-19 at 7.04.45 AM.png" alt="description">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>your photo</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">our first Valentine's</div>
+        </div>
+      </div>
+      <div class="memory-text">
+        <p class="memory-meta">14 February 2024</p>
+        <h3 class="memory-title">Our first Valentine's Day</h3>
+        <p class="memory-body">Remember our first Valentine's Day together? Doesn't seem like a long time ago, feels like it happened just yesterday. Look how bright and beautiful your smile was this day. I proposed that I'll never leave you nor stop loving you that day, in front of everyone, and I meant everything I said that day. You were the only one I needed. But let's remember how special this day was so we can cherish it for a long time. One of the best Valentine's Day celebrations ever.</p>
+        <p class="memory-ornament">· · ·</p>
+      </div>
+    </div>
+
+    <div class="memory flip">
+      <div class="polaroid-wrap">
+        <div class="polaroid" data-base-rotate="3">
+          <div class="polaroid-img">
+            <div class="polaroid-placeholder"><img src="Screenshot 2026-05-19 at 7.11.20 AM.png" alt="description">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>your photo</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">her birthday ♡</div>
+        </div>
+      </div>
+      <div class="memory-text">
+        <p class="memory-meta">March 2024</p>
+        <h3 class="memory-title">Her first birthday with me</h3>
+        <p class="memory-body">I must've lost the photos that we took the year before in 2023, because this is the 2nd birthday you've had with me, but I'll mention this one because we did take photos and they are backed up! But this day I wanted to make it special, I took you out on a date, paid, and I took you on a special trip down to my house, where you saw my house for the first time, huh? Yeah, it was good. I really enjoyed your prescence there, it was like nothing I've experienced before, you're the first and last girl to get into my room, we played games, and that was the first time I heard that you enjoyed SIMS, and when I got my PC the following month, I installed it for you, and it is still there til this day.</p>
+        <p class="memory-ornament">· · ·</p>
+      </div>
+    </div>
+
+    <div class="memory">
+      <div class="polaroid-wrap">
+        <div class="polaroid" data-base-rotate="-1.5">
+          <div class="polaroid-img">
+            <div class="polaroid-placeholder"><img src="Screenshot 2026-05-19 at 7.14.54 AM.png" alt="description">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>your photo</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">Highschool Sweethearts</div>
+        </div>
+      </div>
+      <div class="memory-text">
+        <p class="memory-meta">Mid 2023</p>
+        <h3 class="memory-title">When we settled into each other</h3>
+        <p class="memory-body">Seeing you at school everyday was one of the best experiences I could've experienced, not only was I excited to see you at school, I felt special because you felt the same about me, the desired feeling wamred my heart in the cold conditions of June and July Thank you for warming my heart.</p>
+        <p class="memory-ornament">· · ·</p>
+      </div>
+    </div>
+
+    <div class="memory flip">
+      <div class="polaroid-wrap">
+        <div class="polaroid" data-base-rotate="2.5">
+          <div class="polaroid-img">
+            <div class="polaroid-placeholder"><img src="Screenshot 2026-05-19 at 7.20.08 AM.png" alt="description">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>your photo</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">Beautiful smile</div>
+        </div>
+      </div>
+      <div class="memory-text">
+        <p class="memory-meta">Late 2023</p>
+        <h3 class="memory-title">Closing off 2023</h3>
+        <p class="memory-body">Oh, my love, what a wonderful year it has been with you already, I would wake up thanking God for giving me the gift of you, and I would go to sleep thanking him for the same thing, I would never want you to leave me, and I would never want to leave you either.</p>
+        <p class="memory-ornament">· · ·</p>
+      </div>
+    </div>
+
+    <div class="memory">
+      <div class="polaroid-wrap">
+        <div class="polaroid" data-base-rotate="-2">
+          <div class="polaroid-img">
+            <div class="polaroid-placeholder">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>your photo</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">caption goes here</div>
+        </div>
+      </div>
+      <div class="memory-text">
+        <p class="memory-meta">December 2023</p>
+        <h3 class="memory-title">Closing out the year</h3>
+        <p class="memory-body">A full year together. Write about how it felt to see the year out beside her — a New Year's Eve, a quiet dinner, or something small that said everything. By now you knew this was real.</p>
+        <p class="memory-ornament">· · ·</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     CHAPTER THREE · 2024 – 2025
+     ══════════════════════════════════════ -->
+<div id="chapter-3" class="chapter-sentinel" data-chapter="3">
+  <div class="chapter-break">
+    <p class="chapter-number">Chapter Three</p>
+    <h2 class="chapter-title">The last beautiful year</h2>
+    <p class="chapter-year">January 2024 – December 2025</p>
+    <div class="chapter-rule"></div>
+  </div>
+
+  <div class="memories">
+
+    <div class="memory">
+      <div class="polaroid-wrap">
+        <div class="polaroid" data-base-rotate="-3">
+          <div class="polaroid-img">
+            <div class="polaroid-placeholder">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>your photo</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">Valentine's 2024</div>
+        </div>
+      </div>
+      <div class="memory-text">
+        <p class="memory-meta">14 February 2024</p>
+        <h3 class="memory-title">Valentine's, the second time around</h3>
+        <p class="memory-body">By now you knew her better — her favourite things, what made her feel loved, the little details that mattered. Write about how this Valentine's was different from the first, more comfortable, more you both.</p>
+        <p class="memory-ornament">· · ·</p>
+      </div>
+    </div>
+
+    <div class="memory flip">
+      <div class="polaroid-wrap">
+        <div class="polaroid" data-base-rotate="1.5">
+          <div class="polaroid-img">
+            <div class="polaroid-placeholder">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>your photo</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">her birthday, again ♡</div>
+        </div>
+      </div>
+      <div class="memory-text">
+        <p class="memory-meta">March 2024</p>
+        <h3 class="memory-title">Her birthday, the second time</h3>
+        <p class="memory-body">Two years in, you knew how to celebrate her properly. Write about what you did for Sibi this year — what you planned, the moment it came together, the look on her face when it did.</p>
+        <p class="memory-ornament">· · ·</p>
+      </div>
+    </div>
+
+    <div class="memory">
+      <div class="polaroid-wrap">
+        <div class="polaroid" data-base-rotate="-1.5">
+          <div class="polaroid-img">
+            <div class="polaroid-placeholder">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>your photo</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">caption goes here</div>
+        </div>
+      </div>
+      <div class="memory-text">
+        <p class="memory-meta">2024</p>
+        <h3 class="memory-title">One of your last great adventures</h3>
+        <p class="memory-body">Write about something from this stretch — a trip, a milestone, a quiet evening that holds more meaning now than it did then. The kind of memory you didn't know you were making until much later.</p>
+        <p class="memory-ornament">· · ·</p>
+      </div>
+    </div>
+
+    <div class="memory flip">
+      <div class="polaroid-wrap">
+        <div class="polaroid" data-base-rotate="2">
+          <div class="polaroid-img">
+            <div class="polaroid-placeholder">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>your photo</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">two years ✦</div>
+        </div>
+      </div>
+      <div class="memory-text">
+        <p class="memory-meta">21 August 2024</p>
+        <h3 class="memory-title">Two whole years</h3>
+        <p class="memory-body">The second anniversary of the day it all started. Write about how you marked it — what you did, what you said, and what it meant to look back at two years with her and feel that kind of quiet gratitude.</p>
+        <p class="memory-ornament">· · ·</p>
+      </div>
+    </div>
+
+    <div class="memory">
+      <div class="polaroid-wrap">
+        <div class="polaroid" data-base-rotate="-2.5">
+          <div class="polaroid-img">
+            <div class="polaroid-placeholder">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>your photo</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">Valentine's 2025</div>
+        </div>
+      </div>
+      <div class="memory-text">
+        <p class="memory-meta">14 February 2025</p>
+        <h3 class="memory-title">The last Valentine's</h3>
+        <p class="memory-body">You didn't know it then. Write about this day honestly — what you gave, what she wore, what you ate, how she smiled. Every detail you still remember. Keep it close.</p>
+        <p class="memory-ornament">· · ·</p>
+      </div>
+    </div>
+
+    <div class="memory flip">
+      <div class="polaroid-wrap">
+        <div class="polaroid" data-base-rotate="3">
+          <div class="polaroid-img">
+            <div class="polaroid-placeholder">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>your photo</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">her last birthday with me ♡</div>
+        </div>
+      </div>
+      <div class="memory-text">
+        <p class="memory-meta">March 2025</p>
+        <h3 class="memory-title">Her birthday, one last time</h3>
+        <p class="memory-body">The third time you got to celebrate her. Write about what you did — and maybe what you felt underneath it all. Some celebrations carry a weight you only notice later.</p>
+        <p class="memory-ornament">· · ·</p>
+      </div>
+    </div>
+
+    <div class="memory">
+      <div class="polaroid-wrap">
+        <div class="polaroid" data-base-rotate="-1">
+          <div class="polaroid-img">
+            <div class="polaroid-placeholder">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>your photo</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">near the end</div>
+        </div>
+      </div>
+      <div class="memory-text">
+        <p class="memory-meta">Late 2025</p>
+        <h3 class="memory-title">Near the end</h3>
+        <p class="memory-body">The final chapter can hold as much or as little as you want to say. Sometimes the best closing memory is something simple — a look, a laugh, a song that played at the right moment. What do you want her to remember?</p>
+        <p class="memory-ornament">· · ·</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MY THOUGHTS
+     ══════════════════════════════════════ -->
+<div id="thoughts" class="chapter-sentinel" data-chapter="thoughts">
+  <div class="chapter-break">
+    <p class="chapter-number">A letter of sorts</p>
+    <h2 class="chapter-title">My Thoughts</h2>
+    <p class="chapter-year">Things I never said loudly enough</p>
+    <div class="chapter-rule"></div>
+  </div>
+
+  <div class="thoughts-inner">
+
+    <div class="thought-card">
+      <p class="thought-date">August 2022 — When it started</p>
+      <h3 class="thought-heading">What I thought the day we became us</h3>
+      <p class="thought-body">Write what was going through your head on the 21st — what you hoped for, what you were nervous about, what you felt the moment you knew. This is your space to be completely honest.</p>
+      <p class="thought-sig">— Nathan</p>
+    </div>
+
+    <div class="thought-card">
+      <p class="thought-date">March 2023 — Her first birthday</p>
+      <h3 class="thought-heading">What her birthday made me realise</h3>
+      <p class="thought-body">Write about what it meant to celebrate Sibi for the first time — watching her be happy, knowing you played a part in that. What did you realise about her, or about yourself, that day?</p>
+      <p class="thought-sig">— Nathan</p>
+    </div>
+
+    <div class="thought-card">
+      <p class="thought-date">Somewhere in 2023</p>
+      <h3 class="thought-heading">The moment I knew I was in love</h3>
+      <p class="thought-body">There's always a specific moment. It might not have been dramatic — it could've been something tiny she did, something she said without thinking, or just a Tuesday afternoon that hit different. Write about yours.</p>
+      <p class="thought-sig">— Nathan</p>
+    </div>
+
+    <div class="thought-card">
+      <p class="thought-date">2024</p>
+      <h3 class="thought-heading">What I admire most about her</h3>
+      <p class="thought-body">Write about the qualities in Sibi that you genuinely, deeply admire — not just the surface things, but the parts of her that made you proud to be the person she chose. Let her read this and feel truly seen.</p>
+      <p class="thought-sig">— Nathan</p>
+    </div>
+
+    <div class="thought-card">
+      <p class="thought-date">December 2025 — After</p>
+      <h3 class="thought-heading">What I want her to know now</h3>
+      <p class="thought-body">Now that it's over, what do you want her to carry with her? What do you want her to know about what she meant to you — not as an ex, but as a person who mattered, and still does? Write it here, without holding back.</p>
+      <p class="thought-sig">— Nathan</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── FINAL MESSAGE ── -->
+<div class="final-message" id="final-message">
+  <div class="final-ornament">✦</div>
+  <p class="final-message-text">
+    "Thank you for all your time,<br>kisses, and love.<br>I love you, and forever will."
+  </p>
+  <p class="final-message-sig">— Nathan</p>
+</div>
+
+<!-- ── CLOSING ── -->
+<div class="closing" id="closing">
+  <div class="closing-ornament">✦</div>
+  <p class="closing-text">Not every love story has a happy ending — but every love story is worth telling.</p>
+  <p class="closing-sub">Nathan &amp; Sibusisiwe &nbsp;·&nbsp; 21 August 2022 – December 2025</p>
+</div>
+
+<script>
+  /* ── Progress bar ── */
+  function updateProgress() {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    document.getElementById('progress-bar').style.width = pct + '%';
+  }
+
+  /* ── Side slider ── */
+  const track = document.getElementById('side-slider-track');
+  const thumb = document.getElementById('side-slider-thumb');
+  let dragging = false;
+
+  function updateThumb() {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? window.scrollY / docHeight : 0;
+    const trackH = track.clientHeight - thumb.clientHeight;
+    thumb.style.top = (pct * trackH) + 'px';
+  }
+
+  track.addEventListener('click', e => {
+    const rect = track.getBoundingClientRect();
+    const pct = (e.clientY - rect.top) / rect.height;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    window.scrollTo({ top: pct * docHeight, behavior: 'smooth' });
+  });
+
+  thumb.addEventListener('mousedown', e => { dragging = true; e.preventDefault(); });
+  document.addEventListener('mouseup', () => { dragging = false; });
+  document.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const rect = track.getBoundingClientRect();
+    let pct = (e.clientY - rect.top) / rect.height;
+    pct = Math.max(0, Math.min(1, pct));
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    window.scrollTo({ top: pct * docHeight });
+  });
+
+  /* ── Scroll-triggered fade-in ── */
+  const fadeEls = document.querySelectorAll('.memory, .closing, .thought-card, .final-message');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  fadeEls.forEach(el => observer.observe(el));
+
+  /* ── Chapter background shift ── */
+  const bgObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const ch = e.target.dataset.chapter;
+        document.body.className = ch === '1' ? '' : `chapter-${ch}`;
+      }
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.chapter-sentinel').forEach(el => bgObserver.observe(el));
+
+  const heroObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) document.body.className = ''; });
+  }, { threshold: 0.3 });
+  heroObserver.observe(document.getElementById('cover'));
+
+  /* ── Nav active link ── */
+  const navLinks = document.querySelectorAll('nav a');
+  const sectionIds = ['cover','chapter-1','chapter-2','chapter-3','thoughts'];
+  const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        const match = document.querySelector(`nav a[href="#${e.target.id}"]`);
+        if (match) match.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+  sectionIds.forEach(id => { const el = document.getElementById(id); if (el) sectionObserver.observe(el); });
+
+  /* ── Polaroid tilt on mouse move ── */
+  document.querySelectorAll('.polaroid').forEach(card => {
+    const base = parseFloat(card.dataset.baseRotate) || 0;
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = (e.clientX - cx) / (rect.width / 2);
+      const dy = (e.clientY - cy) / (rect.height / 2);
+      card.style.transform = `perspective(900px) rotateY(${dx * 8}deg) rotateX(${-dy * 6}deg) rotate(${base * 0.3}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transition = 'transform 0.55s cubic-bezier(0.23,1,0.32,1), box-shadow 0.3s ease';
+      card.style.transform = `rotate(${base}deg)`;
+      setTimeout(() => { card.style.transition = ''; }, 560);
+    });
+    card.addEventListener('mouseenter', () => {
+      card.style.transition = 'transform 0.1s linear, box-shadow 0.3s ease';
+    });
+  });
+
+  /* ── Scroll parallax on polaroids ── */
+  function onScroll() {
+    updateProgress();
+    updateThumb();
+    document.querySelectorAll('.polaroid-wrap').forEach(wrap => {
+      const rect = wrap.getBoundingClientRect();
+      const center = rect.top + rect.height / 2;
+      const offset = (window.innerHeight / 2 - center) * 0.06;
+      const card = wrap.querySelector('.polaroid');
+      const base = parseFloat(card.dataset.baseRotate) || 0;
+      if (!card.matches(':hover')) {
+        card.style.transform = `rotate(${base}deg) translateY(${offset}px)`;
+      }
+    });
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  updateThumb();
+</script>
+</body>
+</html>
